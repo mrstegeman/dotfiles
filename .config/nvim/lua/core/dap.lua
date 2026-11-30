@@ -24,8 +24,11 @@ dap.configurations.swift = {
       if vim.g.swift_dap_executable then
         return vim.g.swift_dap_executable
       else
-        vim.g.swift_dap_executable =
-          vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/.build/debug/", "file")
+        vim.g.swift_dap_executable = vim.fn.input(
+          "Path to executable: ",
+          vim.fn.trim(vim.fn.system("swift build --show-bin-path")) .. "/",
+          "file"
+        )
       end
 
       return vim.g.swift_dap_executable

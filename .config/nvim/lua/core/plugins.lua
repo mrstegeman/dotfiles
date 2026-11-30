@@ -90,7 +90,7 @@ require("conform").setup({
     cpp = { "clang-format" },
     dockerfile = { "dockerfmt" },
     go = { "goimports", "gofmt" },
-    javascript = { "eslint_d" },
+    javascript = { "oxlint", "oxfmt" },
     lua = { "stylua" },
     markdown = { "rumdl" },
     objc = { "clang-format" },
@@ -98,7 +98,7 @@ require("conform").setup({
     python = { "ruff_fix", "ruff_format", "ruff_organize_import" },
     swift = { "swift" },
     toml = { "tombi" },
-    typescript = { "eslint_d" },
+    typescript = { "oxlint", "oxfmt" },
     ["*"] = { "trim_whitespace", "trim_newlines" },
   },
   formatters = {
@@ -128,12 +128,12 @@ vim.api.nvim_create_autocmd({ "BufWritePost" }, {
 
 lint.linters_by_ft = {
   go = { "golangcilint" },
-  javascript = { "eslint_d" },
-  javascriptreact = { "eslint_d" },
+  javascript = { "oxlint", "oxfmt" },
+  javascriptreact = { "oxlint", "oxfmt" },
   markdown = { "rumdl" },
   python = { "ruff" },
-  typescript = { "eslint_d" },
-  typescriptreact = { "eslint_d" },
+  typescript = { "oxlint", "oxfmt" },
+  typescriptreact = { "oxlint", "oxfmt" },
   swift = { "swift-format" },
 }
 
